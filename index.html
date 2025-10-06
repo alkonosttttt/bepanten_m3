@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+        />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+        <title data-title="pageTitle">bepanten_m3</title>
+
+        <!--название текущей страницы, если это многостраничный сайт, то на следующих страницах после главной можно указать, например, PAGE_1, PAGE_2 и т.д., нужно для GA -->
+        <meta name="pageTitleGAEvents" content="bepanten_m3" />
+
+        <link rel="stylesheet" href="assets/styles/critical.css" />
+        <link
+            href="https://vjs.zencdn.net/8.10.0/video-js.css"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="assets/styles/base.css" />
+        <link rel="stylesheet" href="assets/styles/pages/module-3_2025.css" />
+
+        <script type="text/javascript">
+            const pageTitleGA = `${
+                document.querySelector('meta[name="pageTitleGAEvents"]').content
+            }`;
+            const pageTitle = `${
+                document.querySelector('[data-title="pageTitle"]').textContent
+            }`;
+        </script>
+
+        <script>
+            (function (m, e, t, r, i, k, a) {
+                m[i] =
+                    m[i] ||
+                    function () {
+                        (m[i].a = m[i].a || []).push(arguments);
+                    };
+                m[i].l = 1 * new Date();
+                for (var j = 0; j < document.scripts.length; j++) {
+                    if (document.scripts[j].src === r) return;
+                }
+                (k = e.createElement(t)),
+                    (a = e.getElementsByTagName(t)[0]),
+                    (k.async = 1),
+                    (k.src = r),
+                    a.parentNode.insertBefore(k, a);
+            })(
+                window,
+                document,
+                "script",
+                "https://mc.yandex.ru/metrika/tag.js",
+                "ym"
+            );
+            // здесь вместо YYYYYYYY - номер счетчика Яндекс Метрики
+            ym(104372778, "init", {
+                clickmap: true,
+                trackLinks: true,
+                accurateTrackBounce: true,
+                webvisor: true,
+            });
+        </script>
+
+        <script type="text/javascript">
+            const sendYM = (label) => {
+                if (
+                    window.location.origin.includes("doktornarabote") ||
+                    window.location.origin.includes("smartpharma")
+                ) {
+                    if (typeof ym === "function") {
+                        ym(104372778, "reachGoal", label);
+                        // console.log('YM', label);
+                    } else {
+                        console.log(
+                            "⛔️ Please define the Yandex Metrika function in the head tag of html file, function is NOT defined"
+                        );
+                    }
+                } else {
+                    console.log("YM: localhost", "reachGoal", label);
+                }
+            };
+        </script>
+
+        <!-- GOOGLE ANALYTICS & YANDEX METRIKA - NOBOUNCE -->
+        <script type="text/javascript">
+            window.addEventListener("load", () => {
+                setTimeout("sendYM(`NoBounce_${pageTitleGA}_15sec`)", 15000);
+                setTimeout("sendYM(`NoBounce_${pageTitleGA}_30sec`)", 30000);
+                setTimeout("sendYM(`NoBounce_${pageTitleGA}_1min`)", 60000);
+                setTimeout("sendYM(`NoBounce_${pageTitleGA}_2min`)", 120000);
+                setTimeout("sendYM(`NoBounce_${pageTitleGA}_5min`)", 300000);
+            });
+        </script>
+
+        <!--GOOGLE ANALYTICS & YANDEX METRIKA - PAGE SCROLL -->
+        <script type="text/javascript">
+            window.addEventListener("load", () => {
+                let tracker = window.ScrollTracker({
+                    context: document.querySelector("body"),
+                });
+                tracker.on({ percentages: { every: [10] } }, (e) => {
+                    const label = `${e.data.label}`;
+                    //YM:
+                    sendYM(`Scroll_${pageTitleGA}_${label}`);
+                });
+            });
+        </script>
+
+        <script src="assets/jquery-3.6.1.min.js"></script>
+        <script src="assets/scroll-tracker.min.js"></script>
+        <script src="assets/scroll.js"></script>
+
+        <script type="text/javascript" src="assets/base.js"></script>
+        <script type="text/javascript" src="assets/module-3_2025.js"></script>
+    </head>
+    <body>
+        <article class="new-derma-page" id="page-top">
+            <div class="top-hero-block">
+                <div class="top-hero-block__inner container">
+                    <div class="top-hero-block__logo">
+                        <img
+                            src="assets/images/base/top-hero-block/top-logo.svg"
+                            alt="logo"
+                        />
+                    </div>
+                    <div class="top-hero-block__top-controls">
+                        <div class="top-controls">
+                            <div class="top-controls__text">
+                                Образовательный проект для врачей–педиатров,
+                                дерматологов и&nbsp;других специалистов, которые
+                                лечат детей с дерматитами
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="top-title" id="start">
+                <div class="top-title__inner container">
+                    <h1
+                        class="top-title__title"
+                        data-scroll=""
+                        data-shown="false"
+                    >
+                        Могут ли&nbsp;подгузники повлиять на&nbsp;фертильность
+                        у&nbsp;мальчиков в&nbsp;будущем?
+                    </h1>
+                </div>
+            </div>
+
+            <div class="video-player" data-scroll="" data-shown="false">
+                <div class="video-player__inner container">
+                    <video
+                        data-label="Video1"
+                        data-target="Video1"
+                        id="Video1"
+                        class="video-js video-derma"
+                        controls=""
+                        id="video-active"
+                        poster="assets/images/module-3_2025/video-cover.jpg"
+                        data-setup='{ "playbackRates": [0.5, 0.7, 1, 1.2, 1.5, 1.7, 2] }'
+                    >
+                        <source
+                            src="https://files.doktornarabote.ru/AnastasiyaKor/microsites/bepanten_m3_2025/bepanten_m3_video.mp4"
+                            type="video/mp4"
+                        />
+                    </video>
+                </div>
+            </div>
+
+            <div class="video-info">
+                <div class="video-info__inner container">
+                    <div
+                        class="video-info__title"
+                        data-scroll=""
+                        data-shown="false"
+                    >
+                        За 5 минут эксперты обсуждают:
+                    </div>
+                    <div class="video-info__content">
+                        <div class="video-info__content-inner">
+                            <div
+                                class="video-info__item"
+                                data-scroll=""
+                                data-shown="false"
+                            >
+                                <div class="video-info__icon">
+                                    <img
+                                        loading="lazy"
+                                        src="assets/images/module-3_2025/video-info__ic-1.png"
+                                        alt="icon"
+                                    />
+                                </div>
+                                <div class="video-info__text">
+                                    Как температура в&nbsp;области мошонки
+                                    влияет на&nbsp;мужскую фертильность?
+                                </div>
+                            </div>
+                            <div
+                                class="video-info__item"
+                                data-scroll=""
+                                data-shown="false"
+                            >
+                                <div class="video-info__icon">
+                                    <img
+                                        loading="lazy"
+                                        src="assets/images/module-3_2025/video-info__ic-2.png"
+                                        alt="icon"
+                                    />
+                                </div>
+                                <div class="video-info__text">
+                                    Насколько критично повышение температуры
+                                    в&nbsp;зоне под&nbsp;подгузником
+                                    для&nbsp;будущего здоровья мальчиков?
+                                </div>
+                            </div>
+                            <div
+                                class="video-info__item"
+                                data-scroll=""
+                                data-shown="false"
+                            >
+                                <div class="video-info__icon">
+                                    <img
+                                        loading="lazy"
+                                        src="assets/images/module-3_2025/video-info__ic-3.png"
+                                        alt="icon"
+                                    />
+                                </div>
+                                <div class="video-info__text">
+                                    Что можно сделать, чтобы уменьшить риски
+                                    перегрева в&nbsp;зоне под&nbsp;подгузником?
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="speakers">
+                <div class="speakers__inner container">
+                    <div
+                        class="speakers__title"
+                        data-scroll=""
+                        data-shown="false"
+                    >
+                        Спикеры
+                    </div>
+                    <div class="speakers__img">
+                        <img
+                            loading="lazy"
+                            src="assets/images/module-3_2025/speakers__img.png"
+                            alt="img"
+                        />
+                    </div>
+                    <div class="speakers__img speakers__img_m">
+                        <img
+                            loading="lazy"
+                            src="assets/images/module-3_2025/speakers__img_m.png"
+                            alt="img"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <div class="speakers-info">
+                <div class="speakers-info__inner container">
+                    <div
+                        class="speakers-info__name"
+                        data-scroll=""
+                        data-shown="false"
+                    >
+                        Тамразова Ольга Борисовна
+                    </div>
+                    <div
+                        class="speakers-info__text"
+                        data-scroll=""
+                        data-shown="false"
+                    >
+                        Д.&nbsp;м.&nbsp;н., профессор кафедры детских
+                        инфекционных болезней РМАНПО Минздрава РФ Детская
+                        больница им.&nbsp;З.&nbsp;А.&nbsp;Башляевой
+                        г.&nbsp;Москвы.
+                    </div>
+                </div>
+            </div>
+
+            <div class="speakers-info">
+                <div class="speakers-info__inner container">
+                    <div
+                        class="speakers-info__name"
+                        data-scroll=""
+                        data-shown="false"
+                    >
+                        Новик Геннадий Айзикович
+                    </div>
+                    <div
+                        class="speakers-info__text"
+                        data-scroll=""
+                        data-shown="false"
+                    >
+                        Д.&nbsp;м.&nbsp;н., профессор, зав.&nbsp;кафедрой
+                        детских болезней имени профессора И.&nbsp;М. Воронцова
+                        ФП и&nbsp;ДПО Санкт-Петербургского государственного
+                        педиатрического медицинского университета, главный
+                        аллерголог-иммунолог СЗФО МЗ РФ, главный детский
+                        специалист по&nbsp;профилактической медицине СЗФО МЗ РФ.
+                    </div>
+                </div>
+            </div>
+
+            <div class="icon-info">
+                <div class="icon-info__inner container">
+                    <div
+                        class="icon-info__content"
+                        data-scroll=""
+                        data-shown="false"
+                    >
+                        <div class="icon-info__content-inner">
+                            <div class="icon-info__icon">
+                                <img
+                                    loading="lazy"
+                                    src="assets/images/module-3_2025/icon-info__icon.png"
+                                    alt="img"
+                                />
+                            </div>
+                            <div class="icon-info__text">
+                                Одним из&nbsp;методов профилактики перегрева
+                                зоны под подгузником может выступать аэрация
+                                или&nbsp;проветривание.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="child-info">
+                <div class="child-info__inner container">
+                    <div class="child-info__content">
+                        <div class="child-info__content-inner">
+                            <div class="child-info__info">
+                                <div
+                                    class="child-info__title"
+                                    data-scroll=""
+                                    data-shown="false"
+                                >
+                                    Помимо аэрации важное значение
+                                    имеют<sup>1</sup>:
+                                </div>
+                                <div
+                                    class="child-info__text"
+                                    data-scroll=""
+                                    data-shown="false"
+                                >
+                                    правильное очищение кожи
+                                </div>
+                                <div
+                                    class="child-info__text"
+                                    data-scroll=""
+                                    data-shown="false"
+                                >
+                                    выбор правильных подгузников
+                                </div>
+                                <div
+                                    class="child-info__text"
+                                    data-scroll=""
+                                    data-shown="false"
+                                >
+                                    обучение родителей правилам ухода
+                                    за&nbsp;ребенком
+                                </div>
+                                <div
+                                    class="child-info__text"
+                                    data-scroll=""
+                                    data-shown="false"
+                                >
+                                    защита и&nbsp;сохранение барьерных свойств
+                                    эпидермиса
+                                </div>
+                            </div>
+                            <div
+                                class="child-info__img"
+                                data-scroll=""
+                                data-shown="false"
+                            >
+                                <img
+                                    loading="lazy"
+                                    src="assets/images/module-3_2025/child-info__img.png"
+                                    alt="img"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="pack-info gtag-event-scroll"
+                data-label="scroll_BB-bepanten"
+                aria-label="Доскрол до бренд блока Бепантен"
+            >
+                <div class="pack-info__inner container">
+                    <div class="pack-info__content">
+                        <div class="pack-info__content-inner">
+                            <div class="pack-info__text-wrapper">
+                                <div
+                                    class="pack-info__text"
+                                    data-scroll=""
+                                    data-shown="false"
+                                >
+                                    <b
+                                        >Регулярное использование Бепантен<sup
+                                            >®</sup
+                                        >
+                                        мази при&nbsp;каждой смене подгузника
+                                        поддерживает кожу малыша в&nbsp;здоровом
+                                        состоянии. Декспантенол 5%</b
+                                    >&nbsp;обеспечивает регулярное
+                                    восстановление кожи<sup>2-5</sup>.
+                                    <b
+                                        >Ланолин в&nbsp;высокой концентрации
+                                        25%</b
+                                    >&nbsp;создает защитный дышащий барьер
+                                    для&nbsp;защиты от&nbsp;агрессивной среды
+                                    под&nbsp;подгузником (фекалии, моча, трение
+                                    подгузника)<sup>6,7</sup>.
+                                </div>
+                            </div>
+                            <div
+                                class="pack-info__pack"
+                                data-scroll=""
+                                data-shown="false"
+                            >
+                                <img
+                                    loading="lazy"
+                                    src="assets/images/module-3_2025/pack-info__pack.png"
+                                    alt="pack"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <div class="info-block__inner">
+                    <a
+                        class="gtag-event"
+                        href="https://health-academy.bayer.ru/video/iz-za-ispolzovaniya-podguznikov-proishodit-zaderzhka-razvitiya-navykov-u-rebenka-tak-li-eto/?utm_source=dnr&utm_medium=other&utm_content=banner_module_3_second_part&utm_campaign=phd_bayer_2025_hcp_bepanthen_celestoderm&invited=yes"
+                        target="_blank"
+                        data-label="click_Bayer"
+                        aria-label="Клик на бренд блок Байер"
+                    >
+                        <img
+                            data-label="btn_bayer"
+                            data-analytics="analytics"
+                            loading="lazy"
+                            src="assets/images/module-3_2025/info-block.jpg"
+                            data-scroll=""
+                            data-shown="false"
+                            alt="content"
+                        />
+                    </a>
+                </div>
+            </div>
+
+            <div class="prep-sources-info">
+                <div class="prep-sources-info__inner container">
+                    <div
+                        class="prep-sources-info__sources"
+                        data-scroll=""
+                        data-shown="false"
+                    >
+                        <div class="sources">
+                            <div class="sources__inner">
+                                <div class="sources__title">
+                                    <h2 class="section-title">
+                                        Список сокращений и&nbsp;литературы
+                                    </h2>
+                                </div>
+                                <div
+                                    class="sources__content"
+                                    style="display: none"
+                                >
+                                    <ol>
+                                        <li>
+                                            Merrill&nbsp;L. Prevention,
+                                            Treatment and&nbsp;Parent Education
+                                            for&nbsp;Diaper Dermatitis. Nurs.
+                                            Women’s. Health. John Wiley
+                                            &&nbsp;Sons, Ltd (10.1111). 2015;
+                                            19(4):&nbsp;324–337.
+                                        </li>
+                                        <li>
+                                            Клиническая фармакология
+                                            по&nbsp;Гудману и&nbsp;Гилману. Ред.
+                                            А.&nbsp;Г.&nbsp;Гилман, 10-е
+                                            издание. «Практика».
+                                            2006;&nbsp;1263–1286.
+                                        </li>
+                                        <li>
+                                            Василевский&nbsp;И.&nbsp;В.
+                                            Оптимизация ухода за&nbsp;кожей
+                                            у&nbsp;новорожденных и&nbsp;детей
+                                            грудного возраста. Международные
+                                            обзоры: клиническая практика
+                                            и&nbsp;здоровье. 2015; 1:&nbsp;5–18.
+                                        </li>
+                                        <li>
+                                            Presto&nbsp;S. et&nbsp;al.
+                                            Stimulation of&nbsp;epidermal
+                                            regeneration by 5&nbsp;%
+                                            dexpanthenol — Results
+                                            of&nbsp;a&nbsp;placebo-controlled
+                                            double-blind study [German]
+                                            Z&nbsp;Hautkr. 2001;
+                                            76(2):&nbsp;86–90.
+                                        </li>
+                                        <li>
+                                            Biro&nbsp;K., Thaçi&nbsp;D.,
+                                            Ochsendorf&nbsp;F.&nbsp;R.,
+                                            Kaufmann&nbsp;R.,
+                                            Boehncke&nbsp;W.&nbsp;H. Efficacy
+                                            of&nbsp;dexpanthenol in&nbsp;skin
+                                            protection against irritation:
+                                            a&nbsp;double-blind,
+                                            placebo-controlled study. Contact
+                                            Dermatitis. 2003; 49(2): 80–84.
+                                            DOI:&nbsp;10.1111/j.0105-1873.2003.00184.x.
+                                        </li>
+                                        <li>
+                                            Loden&nbsp;M., Maibach H.&nbsp;I.
+                                            Dry Skin and&nbsp;Moisturizers:
+                                            Chemistry and&nbsp;Function. CRC
+                                            Press. 2005; 560.
+                                        </li>
+                                        <li>
+                                            Coderch&nbsp;L. et&nbsp;al.
+                                            Ceramides from wool wax. Journal
+                                            of&nbsp;the American Oil Chemists
+                                            Society. 2004; 81(9): 897–898.
+                                            DOI:&nbsp;10.1007/s11746-004-0998-0.
+                                        </li>
+                                    </ol>
+                                </div>
+                                <button class="sources__button">
+                                    Развернуть
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nd-other-modules">
+                <div class="nd-other-modules__inner container">
+                    <div class="nd-other-modules__section-title">
+                        <h2 class="section-title">Модули программы</h2>
+                    </div>
+                    <div class="nd-other-modules__cards">
+                        <div class="nd-other-modules__item">
+                            <div class="nd-other-modules__item-inner">
+                                <div class="nd-other-modules__image">
+                                    <img
+                                        src="assets/images/module-3_2025/nd-other-modules__img-1.png"
+                                        alt="img"
+                                    />
+                                </div>
+                                <h3 class="nd-other-modules__title">
+                                    Держи ухо востро!
+                                </h3>
+                                <div class="nd-other-modules__bottom">
+                                    <div class="nd-other-modules__duration">
+                                        <div
+                                            class="nd-other-modules__duration-time"
+                                        >
+                                            <img
+                                                src="assets/images/base/nd-other-modules/time.svg"
+                                                alt="img"
+                                            />
+                                        </div>
+                                        <div
+                                            class="nd-other-modules__duration-text"
+                                        >
+                                            Время прочтения ~ 10&nbsp;мин.
+                                        </div>
+                                    </div>
+                                    <div class="nd-other-modules__link">
+                                        <span>Читать</span>
+                                        <span
+                                            class="nd-other-modules__link-icon"
+                                            ><img
+                                                src="assets/images/base/nd-other-modules/rarr.svg"
+                                                alt="arrow"
+                                        /></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a
+                                href="https://www.doktornarabote.ru/page/1002306?utm_source=bepanten&utm_medium=modul1_from_modul2&utm_campaign=bepanten_modul1_from_modul2&utm_content=com"
+                                class="nd-other-modules__block-link"
+                                target="_blank"
+                                data-label="button_modul1"
+                                data-analytics="analytics"
+                            ></a>
+                        </div>
+                        <div class="nd-other-modules__item">
+                            <div class="nd-other-modules__item-inner">
+                                <div class="nd-other-modules__image">
+                                    <img
+                                        src="assets/images/module-3_2025/nd-other-modules__img-2.png"
+                                        alt="img"
+                                    />
+                                </div>
+                                <h3 class="nd-other-modules__title">
+                                    Микробиота и&nbsp;ось мозг-кишечник-кожа
+                                    в&nbsp;первые годы жизни ребенка
+                                </h3>
+                                <div class="nd-other-modules__bottom">
+                                    <div class="nd-other-modules__duration">
+                                        <div
+                                            class="nd-other-modules__duration-time"
+                                        >
+                                            <img
+                                                src="assets/images/base/nd-other-modules/time.svg"
+                                                alt="img"
+                                            />
+                                        </div>
+                                        <div
+                                            class="nd-other-modules__duration-text"
+                                        >
+                                            Время прочтения ~ 10&nbsp;мин.
+                                        </div>
+                                    </div>
+                                    <div class="nd-other-modules__link">
+                                        <span>Читать</span>
+                                        <span
+                                            class="nd-other-modules__link-icon"
+                                            ><img
+                                                src="assets/images/base/nd-other-modules/rarr.svg"
+                                                alt="arrow"
+                                        /></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a
+                                href="https://www.doktornarabote.ru/page/1002310?utm_source=bepanten&utm_medium=modul2_from_modul1&utm_campaign=bepanten_modul2_from_modul1&utm_content=com"
+                                class="nd-other-modules__block-link"
+                                target="_blank"
+                                data-label="button_modul2"
+                                data-analytics="analytics"
+                            ></a>
+                        </div>
+                        <div class="nd-other-modules__item disabled">
+                            <div class="nd-other-modules__item-inner">
+                                <div class="nd-other-modules__image">
+                                    <img
+                                        src="assets/images/module-3_2025/nd-other-modules__img-3.png"
+                                        alt="img"
+                                    />
+                                </div>
+                                <h3 class="nd-other-modules__title">
+                                    Современные подгузники решают проблему
+                                    пеленочного дерматита?
+                                </h3>
+                                <div class="nd-other-modules__bottom">
+                                    <div class="nd-other-modules__duration">
+                                        <div
+                                            class="nd-other-modules__duration-time"
+                                        >
+                                            <img
+                                                src="assets/images/base/nd-other-modules/time.svg"
+                                                alt="img"
+                                            />
+                                        </div>
+                                        <div
+                                            class="nd-other-modules__duration-text"
+                                        >
+                                            Время просмотра ~ 5&nbsp;мин.
+                                        </div>
+                                    </div>
+                                    <div class="nd-other-modules__link">
+                                        <span>Смотреть</span>
+                                        <span
+                                            class="nd-other-modules__link-icon"
+                                            ><img
+                                                src="assets/images/base/nd-other-modules/rarr.svg"
+                                                alt="arrow"
+                                        /></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a
+                                href="#"
+                                class="nd-other-modules__block-link disabled"
+                                target="_blank"
+                            ></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="legal">
+                <div class="legal__inner">
+                    <div class="legal__top">
+                        <div class="legal__top-inner">
+                            Если Вы&nbsp;хотите сообщить о&nbsp;нежелательном
+                            явлении или&nbsp;жалобе на&nbsp;качество продукции,
+                            пожалуйста, обратитесь в&nbsp;регуляторные органы
+                            или&nbsp;направьте сообщение по&nbsp;следующему
+                            адресу:<br />
+                            <b
+                                ><a href="mailto:drugsafety.russia@bayer.com"
+                                    >drugsafety.russia@bayer.com</a
+                                ></b
+                            >
+                        </div>
+                    </div>
+                    <div class="legal__bottom">
+                        <div class="legal__bottom-inner">
+                            <div class="legal__bottom-top">
+                                <p>
+                                    <b
+                                        >Все материалы проекта подготовлены
+                                        при&nbsp;поддержке АО&nbsp;«Байер»</b
+                                    >
+                                </p>
+                                <p>
+                                    107113, Москва, 3-я&nbsp;Рыбинская&nbsp;ул.,
+                                    дом&nbsp;18, строение&nbsp;2;
+                                    <nobr>тел.:&nbsp;(495) 231-12-00</nobr>.
+                                </p>
+                            </div>
+                            <div class="legal__bottom-bottom">
+                                Для специалистов здравоохранения<br />CH-20250905-34
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a class="header__up" href="#page-top">
+                <img loading="lazy" src="assets/images/base/up.svg" alt="up" />
+            </a>
+
+            <div class="popup-overlay pop-invite" data-popup="invite">
+                <div class="popup-overlay__inner">
+                    <div class="popup">
+                        <div class="popup__title">Пригласить по e-mail</div>
+                        <label class="popup__label" for="email-invite"
+                            >Введите e-mail адреса через запятую или
+                            пробел</label
+                        >
+                        <input
+                            class="popup__input"
+                            type="email"
+                            id="email-invite"
+                            placeholder="Электронная почта"
+                        />
+                        <div class="popup__controls">
+                            <button class="popup__button popup__button_send">
+                                <div>Пригласить</div>
+                            </button>
+                            <button
+                                class="popup__button popup__button_back"
+                                data-popup-close="true"
+                            >
+                                <div>Назад</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <noscript
+            ><div>
+                <img
+                    src="https://mc.yandex.ru/watch/102526783"
+                    style="position: absolute; left: -9999px"
+                    alt=""
+                /></div
+        ></noscript>
+        <script type="text/javascript">
+            window.addEventListener("DOMContentLoaded", () => {
+                (function () {
+                    const pageTitleGA = `${
+                        document.querySelector('meta[name="pageTitleGAEvents"]')
+                            .content
+                    }`;
+
+                    if (
+                        document.querySelector(`[data-analytics="analytics"]`)
+                    ) {
+                        document
+                            .querySelectorAll(`[data-analytics="analytics"]`)
+                            .forEach((btn) => {
+                                btn.addEventListener("click", () => {
+                                    const eventName = `Buttons_${pageTitleGA}`;
+                                    const property = `Buttons_${pageTitleGA}`;
+                                    const label = btn.dataset.label;
+
+                                    /* YM */
+                                    if (typeof ym === "function") {
+                                        sendYM(
+                                            `Buttons_${pageTitleGA}_${label}`
+                                        );
+                                    } else {
+                                        console.log(
+                                            "analytics.js: ym is NOT defined"
+                                        );
+                                    }
+                                });
+                            });
+                    }
+                })();
+            });
+        </script>
+
+        <script type="text/javascript">
+            window.addEventListener("load", () => {
+                (function (e) {
+                    let matches =
+                        e.matches ||
+                        e.matchesSelector ||
+                        e.webkitMatchesSelector ||
+                        e.mozMatchesSelector ||
+                        e.msMatchesSelector ||
+                        e.oMatchesSelector;
+                    !matches
+                        ? (e.matches = e.matchesSelector =
+                              function matches(selector) {
+                                  let matches =
+                                      document.querySelectorAll(selector);
+                                  let th = this;
+                                  return Array.prototype.some.call(
+                                      matches,
+                                      function (e) {
+                                          return e === th;
+                                      }
+                                  );
+                              })
+                        : (e.matches = e.matchesSelector = matches);
+                })(Element.prototype);
+
+                (function (e) {
+                    e.closest =
+                        e.closest ||
+                        function (css) {
+                            let node = this;
+                            while (node) {
+                                if (node.matches(css)) return node;
+                                else node = node.parentElement;
+                            }
+                            return null;
+                        };
+                })(Element.prototype);
+
+                const videos = document.querySelectorAll("video");
+
+                videos.forEach((video) => {
+                    let timer = null;
+                    let sec = 0;
+
+                    video.addEventListener("play", () => {
+                        currVideoStartTimer(video.id);
+                    });
+
+                    video.addEventListener("pause", () => {
+                        stopTimer();
+                    });
+
+                    function currVideoStartTimer(videoId) {
+                        const currentVideo = document.getElementById(videoId);
+                        const durationReal = Math.floor(currentVideo.duration);
+                        const duration = Number(durationReal - 10);
+                        const eventName = `Video_${pageTitleGA}`;
+                        const property = `Video_${pageTitleGA}`;
+                        const label = currentVideo.dataset.label;
+                        const kpi = Number(currentVideo.dataset.kpi);
+                        timer = startTimer(
+                            eventName,
+                            property,
+                            label,
+                            duration,
+                            kpi
+                        );
+                    }
+
+                    function stopTimer() {
+                        clearInterval(timer);
+                    }
+
+                    function startTimer(
+                        eventName,
+                        property,
+                        label,
+                        duration,
+                        kpi
+                    ) {
+                        return setInterval(() => {
+                            const seconds = sec + 1;
+                            const minutes = Math.floor(seconds / 60);
+
+                            // YM:
+                            switch (true) {
+                                // START
+                                case seconds === 1:
+                                    sendYM(`${label} - start`);
+                                    break;
+                                // INTERVALS
+                                case seconds === 90:
+                                    sendYM(`${label} - 90s`);
+                                    break;
+                                case seconds === 181:
+                                    sendYM(`${label} - 181s`);
+                                    break;
+                                case seconds === 272:
+                                    sendYM(`${label} - 272s`);
+                                    break;
+                                case seconds === 353:
+                                    sendYM(`${label} - 353s`);
+                                    break;
+                                // END
+                                case seconds === duration:
+                                    sendYM(`${label} - end`);
+                                    break;
+                            }
+
+                            sec++;
+                        }, 1000);
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
