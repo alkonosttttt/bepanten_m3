@@ -6382,6 +6382,7 @@ body.scroll-lock {
     aspect-ratio: 16/9;
     border-radius: 10px;
     overflow: hidden;
+    cursor: pointer;
 }
 .new-derma-page .video-derma .vjs-big-play-button {
     border: none;

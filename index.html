@@ -20,6 +20,7 @@
         />
         <link rel="stylesheet" href="assets/styles/base.css" />
         <link rel="stylesheet" href="assets/styles/pages/module-3_2025.css" />
+        <link rel="stylesheet" href="assets/styles/video.css" />
 
         <script type="text/javascript">
             const pageTitleGA = `${
@@ -113,6 +114,7 @@
 
         <script type="text/javascript" src="assets/base.js"></script>
         <script type="text/javascript" src="assets/module-3_2025.js"></script>
+        <script src="assets/video.js"></script>
     </head>
     <body>
         <article class="new-derma-page" id="page-top">
@@ -151,7 +153,7 @@
 
             <div class="video-player" data-scroll="" data-shown="false">
                 <div class="video-player__inner container">
-                    <video
+                    <!-- <video
                         data-label="Video1"
                         data-target="Video1"
                         id="Video1"
@@ -165,7 +167,29 @@
                             src="https://files.doktornarabote.ru/AnastasiyaKor/microsites/bepanten_m3_2025/bepanten_m3_video.mp4"
                             type="video/mp4"
                         />
-                    </video>
+                    </video> -->
+                    <div class="videobox" id="videobox">
+                        <video
+                            controls
+                            preload="auto"
+                            data-label="Video1"
+                            data-target="Video1"
+                            id="Video1"
+                            autoplay muted
+                            
+                        >
+                            <source
+                                src="https://files.doktornarabote.ru/AnastasiyaKor/microsites/bepanten_m3_2025/bepanten_m3_video.mp4"
+                                type="video/mp4"
+                            />
+                        </video>
+
+                        <!-- <img
+                            class="startVideoButton"
+                            data-target="Video1"
+                            src="assets/images/module-3_2025/video-cover3.png"
+                        /> -->
+                    </div>
                 </div>
             </div>
 
@@ -543,7 +567,11 @@
                                         </li>
                                     </ol>
                                 </div>
-                                <button class="sources__button">
+                                <button
+                                    class="sources__button"
+                                    data-label="btn_show_more"
+                                    data-analytics="analytics"
+                                >
                                     Развернуть
                                 </button>
                             </div>
@@ -597,7 +625,7 @@
                                 </div>
                             </div>
                             <a
-                                href="https://www.doktornarabote.ru/page/1002306?utm_source=bepanten&utm_medium=modul1_from_modul2&utm_campaign=bepanten_modul1_from_modul2&utm_content=com"
+                                href="https://www.doktornarabote.ru/page/1002306?utm_source=bepanten&utm_medium=modul1_from_modul3&utm_campaign=bepanten_modul1_from_modul3&utm_content=com"
                                 class="nd-other-modules__block-link"
                                 target="_blank"
                                 data-label="button_modul1"
@@ -644,7 +672,7 @@
                                 </div>
                             </div>
                             <a
-                                href="https://www.doktornarabote.ru/page/1002310?utm_source=bepanten&utm_medium=modul2_from_modul1&utm_campaign=bepanten_modul2_from_modul1&utm_content=com"
+                                href="https://www.doktornarabote.ru/page/1002310?utm_source=bepanten&utm_medium=modul2_from_modul3&utm_campaign=bepanten_modul2_from_modul3&utm_content=com"
                                 class="nd-other-modules__block-link"
                                 target="_blank"
                                 data-label="button_modul2"
@@ -731,7 +759,10 @@
                                 </p>
                             </div>
                             <div class="legal__bottom-bottom">
-                                Для специалистов здравоохранения<br />CH-20250905-34
+                                Для специалистов здравоохранения<br />CH-20250905-34<br /><span
+                                    style="text-transform: none"
+                                    >erid: 2VtzqxJSiHT</span
+                                >
                             </div>
                         </div>
                     </div>
@@ -812,6 +843,60 @@
                     }
                 })();
             });
+        </script>
+
+        <script type="text/javascript">
+            function videoPlayer(startButton, startedClass) {
+                if (document.querySelector("video")) {
+                    const videoPosters = document.querySelectorAll(
+                        `.${startButton}`
+                    );
+                    const videos = document.querySelectorAll("video");
+
+                    let videoPlay = (videoId) => {
+                        for (let poster of videoPosters) {
+                            if (poster.dataset.target === videoId) {
+                                poster.classList.add(`${startedClass}`);
+                            }
+                        }
+                        for (let video of videos) {
+                            if (video.dataset.target === videoId) {
+                                video.play();
+                                video.setAttribute("controls", "true");
+                            }
+                        }
+                    };
+
+                    let videoStop = (videoId) => {
+                        for (let video of videos) {
+                            if (video.dataset.target === videoId) {
+                                video.pause();
+                            }
+                        }
+                    };
+
+                    for (let poster of videoPosters) {
+                        poster.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            let videoId = poster.dataset.target;
+                            videoPlay(videoId);
+                        });
+                    }
+
+                    for (let video of videos) {
+                        video.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            if (video.paused) {
+                                video.play();
+                            } else {
+                                video.pause();
+                            }
+                        });
+                    }
+                }
+            }
+
+            videoPlayer("startVideoButton", "startedVideoClass");
         </script>
 
         <script type="text/javascript">
